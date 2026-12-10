@@ -462,39 +462,41 @@
       .hero-preview-frame { transition: none; }
     }
 
-    .vision-tab {
-      background: #f2f4f6;
-      color: #4e5968;
-      transition: background-color 160ms ease, color 160ms ease;
+    .live-scene {
+      overflow: hidden;
+      border: 1px solid #e4e8ed;
+      border-radius: 18px;
+      background: #f7f8fa;
     }
-    .vision-tab:hover { background: #e8ebef; }
-    .vision-tab[aria-pressed="true"] { background: #e8f3ff; color: #1b64da; }
-    .vision-tab:focus-visible { outline: 2px solid #1b64da; outline-offset: 2px; }
-    .vision-example { display: grid; gap: 14px; }
-    .vision-example span {
+    .live-scene img {
       display: block;
-      margin-bottom: 4px;
-      color: #4e5968;
-      font-size: 12px;
-      font-weight: 700;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
     }
-    .vision-example p { color: #191f28; font-size: 15px; line-height: 1.55; }
-    .vision-response { padding: 14px 16px; border: 1px solid #e4e8ee; border-radius: 12px; background: #fff; }
-    .vision-response span { color: #1b64da; }
-    .vision-example-reveal { animation: visionExampleReveal 200ms ease-out both; }
-    @keyframes visionExampleReveal {
-      from { opacity: 0.78; transform: translateY(3px); }
-      to { opacity: 1; transform: translateY(0); }
+    .live-scene-caption {
+      display: grid;
+      gap: 3px;
+      padding: 13px 16px;
+      color: #333d4b;
+      font-size: 14px;
+      line-height: 1.45;
     }
-    .audio-levels { display: grid; gap: 16px; margin-top: 24px; }
-    .audio-level { display: grid; grid-template-columns: 72px 1fr; align-items: center; gap: 10px; font-size: 14px; color: #333d4b; font-weight: 600; }
-    .audio-track { background: #e8edf3; border-radius: 4px; height: 7px; overflow: hidden; }
+    .live-scene-caption strong { color: #1b64da; font-weight: 750; }
+    .audio-scene-caption {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      padding: 13px 16px;
+    }
+    .audio-meter { display: grid; gap: 6px; color: #333d4b; font-size: 13px; font-weight: 650; }
+    .audio-track { overflow: hidden; height: 5px; border-radius: 4px; background: #e6ebf0; }
     .audio-fill { height: 100%; border-radius: inherit; }
     .audio-fill-voice { width: 74%; background: #3182f6; }
     .audio-fill-wind { width: 19%; background: #8b95a1; transition: width 320ms ease; }
-    .audio-comparison[data-filter="off"] .audio-fill-wind { width: 78%; }
+    .live-scene[data-filter="off"] .audio-fill-wind { width: 78%; }
     @media (prefers-reduced-motion: reduce) {
-      .vision-example-reveal { animation: none; }
       .audio-fill-wind { transition: none; }
     }
   </style>
@@ -792,39 +794,18 @@
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8">
-          <!-- Simulator A: Visual questions -->
-          <div id="visionCard" class="reveal-left bg-white rounded-[24px] p-6 sm:p-8 border border-toss-border shadow-[0_14px_44px_rgba(25,31,40,0.05)] flex flex-col justify-between transition-shadow duration-300">
+          <div id="visionCard" class="reveal-left bg-white rounded-[24px] p-6 sm:p-8 border border-toss-border shadow-[0_14px_44px_rgba(25,31,40,0.05)] flex flex-col justify-between">
             <div>
-              <div class="flex items-center justify-between gap-2 mb-5">
-                <span class="inline-flex items-center gap-2 text-[13px] font-bold text-toss-blue bg-toss-blueLight px-3 py-1.5 rounded-md">
-                  시선 AI
-                </span>
-                <span class="text-[13px] font-semibold text-toss-muted">Llama 4 Vision</span>
-              </div>
-
-              <h3 class="text-[22px] sm:text-[26px] font-extrabold tracking-tight text-toss-ink leading-[1.3]">
-                눈앞에 보이는 것 그대로<br />묻고 바로 답을 들으세요
-              </h3>
-
-              <!-- Scenario Switcher Tabs -->
-              <div class="mt-5 flex flex-wrap gap-2" id="visionTabs">
-                <button type="button" data-scene="menu" aria-pressed="true" class="vision-tab px-3.5 py-2 rounded-lg text-[13px] font-bold">카페 메뉴판</button>
-                <button type="button" data-scene="landmark" aria-pressed="false" class="vision-tab px-3.5 py-2 rounded-lg text-[13px] font-bold">건축물 탐색</button>
-                <button type="button" data-scene="recipe" aria-pressed="false" class="vision-tab px-3.5 py-2 rounded-lg text-[13px] font-bold">식재료 레시피</button>
-                <button type="button" data-scene="cycling" aria-pressed="false" class="vision-tab px-3.5 py-2 rounded-lg text-[13px] font-bold">자전거 길안내</button>
-              </div>
+              <span class="inline-flex text-[13px] font-bold text-toss-blue bg-toss-blueLight px-3 py-1.5 rounded-md mb-4">시선 AI</span>
+              <h3 class="text-[22px] sm:text-[26px] font-extrabold tracking-tight text-toss-ink leading-[1.3]">보이는 것을 바로 물어보세요</h3>
             </div>
-
-            <div class="vision-example mt-6 rounded-[20px] border border-toss-border bg-toss-bg p-5 sm:p-6" id="visionExample" aria-live="polite" aria-atomic="true">
-              <div class="vision-question">
-                <span>질문</span>
-                <p id="visionPromptText">“Hey Meta, 이 메뉴판에서 달지 않은 커피 추천해 줘.”</p>
-              </div>
-              <div class="vision-response">
-                <span>Meta AI 답변 예시</span>
-                <p id="visionAnswerText">“이 메뉴판에선 콜드브루를 추천해요. 시럽이 들어가는지 주문할 때 물어보세요.”</p>
-              </div>
-            </div>
+            <figure class="live-scene mt-5">
+              <img src="assets/05_vision_cafe.webp" alt="카페 카운터 위 메뉴판과 얼음이 담긴 콜드브루" width="1280" height="853" loading="lazy" />
+              <figcaption class="live-scene-caption">
+                <span>“Hey Meta, 달지 않은 커피 추천해 줘.”</span>
+                <strong>“콜드브루를 추천해요.”</strong>
+              </figcaption>
+            </figure>
           </div>
 
           <!-- Simulator B: Live Translation -->
@@ -888,12 +869,8 @@
                   6개 마이크 어레이 · 오픈이어 오디오
                 </span>
                 <h3 class="text-[24px] sm:text-[30px] font-extrabold tracking-tight text-toss-ink leading-[1.28]">
-                  바람 부는 거리에서도<br />내 목소리만 선명하게
+                  바람 속에서도 선명한 목소리
                 </h3>
-                <p class="mt-3 text-[15px] sm:text-[16px] text-toss-sub leading-[1.6]">
-                  5개에서 6개로 업그레이드된 멀티 마이크 어레이가 바람 소리를 정교하게 걸러내고, 방향성 템플 스피커가 주변 방해 없이 풍부한 사운드를 전해드려요.
-                </p>
-
                 <!-- Crisp Rectangular Switch (No Oval) -->
                 <div class="mt-6 flex items-center gap-3.5 p-3.5 rounded-xl bg-toss-bg border border-toss-border">
                   <button type="button" id="noiseCancelToggle" role="switch" aria-label="바람 소리 감소" aria-controls="audioComparison" aria-checked="true" class="relative inline-flex h-8 w-14 shrink-0 cursor-pointer rounded-lg bg-toss-blue transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-toss-blue p-1">
@@ -901,29 +878,25 @@
                   </button>
                   <div>
                     <div id="noiseToggleTitle" class="text-[14px] font-bold text-toss-ink">바람 소리 감소 켜짐</div>
-                    <div id="noiseToggleSub" class="text-[12px] text-toss-muted">스위치를 눌러 두 상태를 비교해 보세요.</div>
                   </div>
                 </div>
               </div>
 
               <div class="lg:col-span-7">
-                <div id="audioComparison" class="audio-comparison rounded-[20px] border border-toss-border bg-toss-bg p-5 sm:p-8" data-filter="on">
-                  <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                    <h4 class="text-[17px] font-bold text-toss-ink">바람 소리와 목소리</h4>
-                    <span class="text-[12px] font-medium text-toss-sub">작동 예시</span>
-                  </div>
-                  <div class="audio-levels" aria-hidden="true">
-                    <div class="audio-level">
-                      <span>목소리</span>
-                      <div class="audio-track"><div class="audio-fill audio-fill-voice"></div></div>
-                    </div>
-                    <div class="audio-level">
-                      <span>바람 소리</span>
-                      <div class="audio-track"><div class="audio-fill audio-fill-wind"></div></div>
-                    </div>
-                  </div>
-                  <p id="audioComparisonSummary" class="mt-5 border-t border-toss-border pt-4 text-[14px] leading-relaxed text-toss-sub" aria-live="polite">바람 소리가 줄어 목소리가 더 또렷하게 들려요.</p>
-                </div>
+                <figure id="audioComparison" class="live-scene" aria-label="목소리와 바람 소리의 작동 예시" data-filter="on">
+                  <img src="assets/06_audio_wind.webp" alt="바람이 부는 강변에서 스마트 안경을 쓰고 말하는 사람" width="1280" height="640" loading="lazy" />
+                  <figcaption class="audio-scene-caption">
+                    <span class="audio-meter" aria-hidden="true">
+                      목소리
+                      <span class="audio-track"><span class="audio-fill audio-fill-voice block"></span></span>
+                    </span>
+                    <span class="audio-meter" aria-hidden="true">
+                      바람 소리
+                      <span class="audio-track"><span class="audio-fill audio-fill-wind block"></span></span>
+                    </span>
+                    <span id="audioComparisonSummary" class="sr-only" aria-live="polite">바람 소리가 줄어 목소리가 더 또렷하게 들려요.</span>
+                  </figcaption>
+                </figure>
               </div>
             </div>
           </div>
@@ -1582,45 +1555,7 @@
       });
       startFeatureAutoCycle();
 
-      // ---------- 5A. Visual questions ----------
-      const visionScenarios = {
-        menu: {
-          prompt: '“Hey Meta, 이 메뉴판에서 달지 않은 커피 추천해 줘.”',
-          answer: '“이 메뉴판에선 콜드브루를 추천해요. 시럽이 들어가는지 주문할 때 물어보세요.”'
-        },
-        landmark: {
-          prompt: '“Hey Meta, 저 둥근 건물 이름이 뭐야?”',
-          answer: '“동대문디자인플라자예요. 자하 하디드가 설계한 건물이에요.”'
-        },
-        recipe: {
-          prompt: '“Hey Meta, 이 재료로 빨리 만들 수 있는 요리 알려줘.”',
-          answer: '“토마토와 모차렐라에 바질을 곁들여 카프레제 샐러드를 만들어 보세요.”'
-        },
-        cycling: {
-          prompt: '“Hey Meta, 한강 자전거길로 반포대교까지 안내해 줘.”',
-          answer: '“강변 자전거길을 따라가다가 다음 갈림길에서 오른쪽으로 가세요.”'
-        }
-      };
-      const visionTabs = document.querySelectorAll('.vision-tab');
-      const visionExample = document.getElementById('visionExample');
-      const visionPrompt = document.getElementById('visionPromptText');
-      const visionAnswer = document.getElementById('visionAnswerText');
-
-      visionTabs.forEach((button) => {
-        button.addEventListener('click', () => {
-          if (button.getAttribute('aria-pressed') === 'true') return;
-
-          const example = visionScenarios[button.dataset.scene];
-          visionTabs.forEach((tab) => {
-            tab.setAttribute('aria-pressed', String(tab === button));
-          });
-          visionPrompt.textContent = example.prompt;
-          visionAnswer.textContent = example.answer;
-          triggerAnim(visionExample, 'vision-example-reveal');
-        });
-      });
-
-      // ---------- 5B. Live Translation Simulator ----------
+      // ---------- 5A. Live Translation Simulator ----------
       const translationData = {
         en: {
           label: '상대방 음성 (English)',
@@ -1680,7 +1615,7 @@
         playTranslation(currentLang);
       });
 
-      // ---------- 5C. Wind noise comparison ----------
+      // ---------- 5B. Wind noise comparison ----------
       const noiseToggleBtn = document.getElementById('noiseCancelToggle');
       const noiseKnob = document.getElementById('noiseCancelKnob');
       const noiseToggleTitle = document.getElementById('noiseToggleTitle');
