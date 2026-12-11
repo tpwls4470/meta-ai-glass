@@ -280,6 +280,18 @@
     .feature-card.is-active .feature-progress-bar {
       animation: featureProgress 4.8s linear forwards;
     }
+    .feature-manual .feature-progress-bar { display: none; }
+
+    .metric-icon {
+      display: inline-grid;
+      width: 42px;
+      height: 42px;
+      margin-bottom: 8px;
+      place-items: center;
+      border-radius: 10px;
+      color: #1b64da;
+      background: #e8f3ff;
+    }
 
     /* Kinetic transition for HUD & Spec swaps */
     @keyframes hudPopIn {
@@ -574,12 +586,6 @@
     <!-- ==================== 1. HERO SECTION ==================== -->
     <section id="hero" class="relative min-h-screen pt-[108px] pb-16 flex flex-col items-center justify-between overflow-hidden" style="background: linear-gradient(180deg, #F9FAFB 0%, #FFFFFF 48%, #EEF5FF 100%);">
       <div class="w-full max-w-[1040px] mx-auto px-5 sm:px-6 text-center z-10">
-        <!-- Crisp Architectural Eyebrow Tag (No Oval) -->
-        <div class="hero-anim-1 inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-md bg-toss-blueLight border border-toss-blue/15 text-toss-blue text-[13px] font-bold tracking-tight mb-6">
-          <span class="w-2 h-2 rounded-[2px] bg-toss-blue animate-pulse"></span>
-          Ray-Ban Meta Gen 3 · Meta Ray-Ban Display
-        </div>
-
         <!-- Masked Split-Line Display Title -->
         <h1 class="text-[38px] sm:text-[56px] lg:text-[68px] font-extrabold tracking-[-0.04em] leading-[1.18] text-toss-ink">
           <span class="mask-line"><span style="--d:0.08s">시선부터 일상까지</span></span><br />
@@ -667,7 +673,7 @@
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
           <!-- Left: 4 Interactive Toss-style Cards with Live Progress Bar -->
           <div class="lg:col-span-5 space-y-3.5 reveal-left" id="featureCardList">
-            <button type="button" data-feature="0" class="feature-card is-active w-full text-left p-6 rounded-[20px] bg-toss-bg cursor-pointer">
+            <button type="button" data-feature="0" aria-controls="featurePreview" aria-pressed="true" class="feature-card is-active w-full text-left p-6 rounded-[20px] bg-toss-bg cursor-pointer">
               <div class="flex items-start gap-4">
                 <div class="w-12 h-12 rounded-xl bg-toss-blueLight text-toss-blue flex items-center justify-center shrink-0">
                   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
@@ -680,7 +686,7 @@
               <div class="feature-progress-bar"></div>
             </button>
 
-            <button type="button" data-feature="1" class="feature-card w-full text-left p-6 rounded-[20px] bg-toss-bg cursor-pointer">
+            <button type="button" data-feature="1" aria-controls="featurePreview" aria-pressed="false" class="feature-card w-full text-left p-6 rounded-[20px] bg-toss-bg cursor-pointer">
               <div class="flex items-start gap-4">
                 <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
                   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
@@ -693,7 +699,7 @@
               <div class="feature-progress-bar"></div>
             </button>
 
-            <button type="button" data-feature="2" class="feature-card w-full text-left p-6 rounded-[20px] bg-toss-bg cursor-pointer">
+            <button type="button" data-feature="2" aria-controls="featurePreview" aria-pressed="false" class="feature-card w-full text-left p-6 rounded-[20px] bg-toss-bg cursor-pointer">
               <div class="flex items-start gap-4">
                 <div class="w-12 h-12 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0">
                   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
@@ -706,7 +712,7 @@
               <div class="feature-progress-bar"></div>
             </button>
 
-            <button type="button" data-feature="3" class="feature-card w-full text-left p-6 rounded-[20px] bg-toss-bg cursor-pointer">
+            <button type="button" data-feature="3" aria-controls="featurePreview" aria-pressed="false" class="feature-card w-full text-left p-6 rounded-[20px] bg-toss-bg cursor-pointer">
               <div class="flex items-start gap-4">
                 <div class="w-12 h-12 rounded-xl bg-violet-50 text-violet-600 flex items-center justify-center shrink-0">
                   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M15.6 11.6L22 7v10l-6.4-4.5v-1zM4 5h9a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7c0-1.1.9-2 2-2z"/></svg>
@@ -720,47 +726,25 @@
             </button>
           </div>
 
-          <!-- Right: Sticky Visual Preview Card -->
-          <div class="lg:col-span-7 lg:sticky lg:top-[88px] reveal-right">
-            <div class="rounded-[24px] overflow-hidden bg-toss-bg border border-toss-border shadow-[0_24px_64px_rgba(25,31,40,0.08)]">
+          <div class="lg:col-span-7 lg:sticky lg:top-[88px] reveal-right" id="featurePreview">
+            <figure class="rounded-[24px] overflow-hidden bg-white border border-toss-border shadow-[0_24px_64px_rgba(25,31,40,0.08)]">
               <div class="relative aspect-[4/3] w-full overflow-hidden bg-[#EBEEF2]">
                 <img
-                  src="assets/02_feature_hardware_closeup.webp"
-                  alt="메타 AI 안경 하드웨어 클로즈업"
-                  class="w-full h-full object-cover transition-transform duration-700 ease-out"
+                  src="assets/feature-capture-camera.webp"
+                  alt="스마트 안경 앞쪽의 원형 카메라 모듈"
+                  class="w-full h-full object-cover"
                   id="featurePreviewImg"
+                  width="1200"
+                  height="900"
+                  loading="lazy"
                 />
-                <div class="absolute inset-0 bg-gradient-to-t from-toss-ink/80 via-toss-ink/15 to-transparent"></div>
-
-                <!-- Dynamic HUD Overlay inside Preview -->
-                <div class="absolute inset-0 p-6 sm:p-8 flex flex-col justify-between">
-                  <div class="flex items-center justify-between">
-                    <span id="previewBadge" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-white/95 backdrop-blur-md text-[13px] font-bold text-toss-ink shadow-sm">
-                      <span class="w-2 h-2 rounded-[2px] bg-toss-blue"></span>
-                      Ray-Ban Meta (Gen 3)
-                    </span>
-                    <span id="previewChip" class="px-3 py-1.5 rounded-lg bg-toss-ink/75 backdrop-blur-md text-white text-[12px] font-semibold border border-white/10">
-                      3K · Ultra HD
-                    </span>
-                  </div>
-
-                  <div class="bg-white/95 backdrop-blur-xl rounded-[18px] p-5 shadow-xl border border-white/70" id="previewHudBox">
-                    <div class="flex items-center justify-between gap-3">
-                      <div>
-                        <div id="previewHudLabel" class="text-[12px] font-bold text-toss-blue uppercase tracking-wide">HANDS-FREE CAPTURE</div>
-                        <div id="previewHudTitle" class="text-[18px] sm:text-[20px] font-extrabold text-toss-ink mt-0.5">"Hey Meta, 지금 동영상 찍어줘"</div>
-                      </div>
-                      <span id="previewHudStat" class="shrink-0 px-3 py-1.5 rounded-lg bg-toss-blueLight text-toss-blue text-[13px] font-bold">
-                        프라이버시 LED ON
-                      </span>
-                    </div>
-                    <p id="previewHudDesc" class="mt-2 text-[14px] text-toss-sub leading-[1.55]">
-                      커스텀 액션 버튼 한 번 또는 음성 명령만으로 3K 울트라 HD 1인칭 영상을 바로 기록하고 공유할 수 있어요.
-                    </p>
-                  </div>
-                </div>
+                <span id="previewChip" class="absolute top-4 left-4 sm:top-6 sm:left-6 px-3 py-1.5 rounded-lg bg-white/95 text-toss-ink text-[12px] font-bold shadow-sm">3K 울트라 HD</span>
               </div>
-            </div>
+              <figcaption class="px-5 py-4 sm:px-6 sm:py-5">
+                <p id="previewHudTitle" class="text-[18px] sm:text-[20px] font-extrabold text-toss-ink">보는 장면을 그대로 촬영</p>
+                <p id="previewHudDesc" class="mt-1 text-[14px] text-toss-sub leading-relaxed">휴대폰을 꺼내지 않고 음성으로 녹화를 시작해요.</p>
+              </figcaption>
+            </figure>
           </div>
         </div>
       </div>
@@ -908,24 +892,28 @@
       <div class="max-w-[1140px] mx-auto">
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-7 text-center">
           <div class="reveal-scale p-7 rounded-[20px] bg-toss-bg border border-toss-border/60 hover:-translate-y-1.5 hover:shadow-lg transition-all" style="transition-delay:0.04s">
+            <span class="metric-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5h6l2 3h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1h3z"/><circle cx="12" cy="13" r="3"/></svg></span>
             <div class="text-[40px] sm:text-[54px] font-extrabold tracking-tight text-toss-ink">
               <span class="odometer" data-target="3" data-suffix="K">0K</span>
             </div>
             <div class="mt-2 text-[14px] sm:text-[15px] font-semibold text-toss-sub">울트라 HD 1인칭 촬영</div>
           </div>
           <div class="reveal-scale p-7 rounded-[20px] bg-toss-bg border border-toss-border/60 hover:-translate-y-1.5 hover:shadow-lg transition-all" style="transition-delay:0.12s">
+            <span class="metric-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="16.5" height="12" rx="2"/><path d="M22 10v4m-15-4v4m4-4v4m4-4v4"/></svg></span>
             <div class="text-[40px] sm:text-[54px] font-extrabold tracking-tight text-toss-blue">
               <span class="odometer" data-target="9" data-suffix="시간">0시간</span>
             </div>
             <div class="mt-2 text-[14px] sm:text-[15px] font-semibold text-toss-sub">Gen 3 최대 배터리 수명</div>
           </div>
           <div class="reveal-scale p-7 rounded-[20px] bg-toss-bg border border-toss-border/60 hover:-translate-y-1.5 hover:shadow-lg transition-all" style="transition-delay:0.20s">
+            <span class="metric-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0m-7 7v3m-3 0h6"/></svg></span>
             <div class="text-[40px] sm:text-[54px] font-extrabold tracking-tight text-toss-ink">
               <span class="odometer" data-target="6" data-suffix="개">0개</span>
             </div>
             <div class="mt-2 text-[14px] sm:text-[15px] font-semibold text-toss-sub">선명한 멀티 마이크 어레이</div>
           </div>
           <div class="reveal-scale p-7 rounded-[20px] bg-toss-bg border border-toss-border/60 hover:-translate-y-1.5 hover:shadow-lg transition-all" style="transition-delay:0.28s">
+            <span class="metric-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="16.5" height="12" rx="2"/><path d="M22 10v4m-15-4v4m4-4v4m4-4v4"/></svg></span>
             <div class="text-[40px] sm:text-[54px] font-extrabold tracking-tight text-toss-blue">
               <span class="odometer" data-target="12" data-suffix="시간">0시간</span>
             </div>
@@ -1465,87 +1453,82 @@
 
       document.querySelectorAll('.odometer').forEach((el) => odoObserver.observe(el));
 
-      // ---------- 3. Interactive 4-Card Feature Showcase with Auto-Cycle ----------
+      // ---------- 3. Feature preview ----------
       const featureData = [
         {
-          badge: 'Ray-Ban Meta (Gen 3)',
-          chip: '3K · Ultra HD',
-          label: 'HANDS-FREE CAPTURE',
-          title: '"Hey Meta, 지금 동영상 찍어줘"',
-          stat: '프라이버시 LED ON',
-          desc: '커스텀 액션 버튼 한 번 또는 음성 명령만으로 3K 울트라 HD 1인칭 영상을 바로 기록하고 공유할 수 있어요.',
-          imgScale: 'scale(1.0)'
+          image: 'assets/feature-capture-camera.webp',
+          alt: '스마트 안경 앞쪽의 원형 카메라 모듈',
+          chip: '3K 울트라 HD',
+          title: '보는 장면을 그대로 촬영',
+          description: '휴대폰을 꺼내지 않고 음성으로 녹화를 시작해요.'
         },
         {
-          badge: 'Live Translation',
-          chip: '실시간 양방향',
-          label: 'REAL-TIME INTERPRETATION',
-          title: '"이 분 말씀 한국어로 바로 통역해 줘"',
-          stat: '오픈이어 재생',
-          desc: '해외여행이나 글로벌 미팅에서도 자연스럽게 대화하세요. 상대방의 음성을 지연 없이 한국어로 들려드려요.',
-          imgScale: 'scale(1.06)'
+          image: 'assets/feature-live-translation.webp',
+          alt: '영어 메뉴판이 놓인 카페 카운터 위의 스마트 안경',
+          chip: '실시간 음성 통역',
+          title: '외국어 대화를 바로 듣기',
+          description: '번역된 음성을 안경의 오픈이어 스피커로 들어요.'
         },
         {
-          badge: 'Meta Ray-Ban Display',
-          chip: '렌즈 HUD',
-          label: 'HEADS-UP NAVIGATION',
-          title: '"노란 집 앞에서 좌회전하세요"',
-          stat: '도보 · 자전거 · 대중교통',
-          desc: '복잡한 도로명 대신 눈앞의 지형지물로 사람처럼 길을 안내하고, 실시간 대중교통 출발 정보까지 띄워줘요.',
-          imgScale: 'scale(1.11)'
+          image: 'assets/feature-lens-navigation.webp',
+          alt: '강변 자전거길을 바라보는 안경 렌즈 안의 우회전 화살표',
+          chip: '렌즈 길안내',
+          title: '다음 방향을 눈앞에서 확인',
+          description: '앞을 보면서 렌즈에 표시된 길안내를 확인해요.'
         },
         {
-          badge: 'Hologram Video Call',
-          chip: '핸즈프리 통화',
-          label: 'PHOTOREALISTIC HOLOGRAM',
-          title: '"엄마한테 홀로그램 영상통화 걸어줘"',
-          stat: '양손 자유롭게',
-          desc: 'Meta AI 앱에서 간단히 셀프 캡처만 해두면, 요리하거나 산책하는 중에도 상대방에게 내 얼굴을 생생하게 보여줄 수 있어요.',
-          imgScale: 'scale(1.04)'
+          image: 'assets/feature-hologram-call.webp',
+          alt: '스마트 안경 렌즈 안에 뜬 영상 통화 아바타 미리보기',
+          chip: '홀로그램 영상 통화',
+          title: '두 손을 쓰면서도 영상 통화',
+          description: '안경을 쓴 채 아바타로 상대와 영상 통화를 이어가요.'
         }
       ];
 
-      let activeFeatureIdx = 0;
-      let featureAutoTimer = null;
+      let activeFeatureIndex = 0;
       const featureCards = document.querySelectorAll('.feature-card');
+      const featurePreview = document.getElementById('featurePreview');
       const featurePreviewImg = document.getElementById('featurePreviewImg');
-      const previewHudBox = document.getElementById('previewHudBox');
+      const featureChip = document.getElementById('previewChip');
+      const featureTitle = document.getElementById('previewHudTitle');
+      const featureDescription = document.getElementById('previewHudDesc');
+      const reduceFeatureMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
       function selectFeature(index) {
-        activeFeatureIdx = index;
-        const d = featureData[index];
-        if (!d) return;
-        featureCards.forEach((btn, i) => {
-          btn.classList.remove('is-active');
-          if (i === index) {
-            void btn.offsetWidth;
-            btn.classList.add('is-active');
-          }
+        if (index === activeFeatureIndex) return;
+        activeFeatureIndex = index;
+        const feature = featureData[index];
+        featureCards.forEach((card, cardIndex) => {
+          const selected = cardIndex === index;
+          card.classList.toggle('is-active', selected);
+          card.setAttribute('aria-pressed', String(selected));
         });
-        document.getElementById('previewBadge').innerHTML = `<span class="w-2 h-2 rounded-[2px] bg-toss-blue"></span>${d.badge}`;
-        document.getElementById('previewChip').textContent = d.chip;
-        document.getElementById('previewHudLabel').textContent = d.label;
-        document.getElementById('previewHudTitle').textContent = d.title;
-        document.getElementById('previewHudStat').textContent = d.stat;
-        document.getElementById('previewHudDesc').textContent = d.desc;
-        if (featurePreviewImg) featurePreviewImg.style.transform = d.imgScale;
-        triggerAnim(previewHudBox, 'hud-animate');
+        featurePreviewImg.alt = feature.alt;
+        featurePreviewImg.src = feature.image;
+        featureChip.textContent = feature.chip;
+        featureTitle.textContent = feature.title;
+        featureDescription.textContent = feature.description;
       }
 
-      function startFeatureAutoCycle() {
-        clearInterval(featureAutoTimer);
-        featureAutoTimer = setInterval(() => {
-          selectFeature((activeFeatureIdx + 1) % featureData.length);
-        }, 4800);
-      }
+      const featureObserver = new IntersectionObserver(([entry]) => {
+        if (!entry.isIntersecting) return;
+        featureData.slice(1).forEach(({ image }) => { new Image().src = image; });
+        featureObserver.disconnect();
+      }, { rootMargin: '240px' });
+      featureObserver.observe(featurePreview);
 
-      featureCards.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          selectFeature(parseInt(btn.dataset.feature, 10));
-          startFeatureAutoCycle();
+      const featureAutoTimer = reduceFeatureMotion.matches ? null : setInterval(() => {
+        if (!document.hidden) selectFeature((activeFeatureIndex + 1) % featureData.length);
+      }, 4800);
+      if (featureAutoTimer === null) document.getElementById('featureCardList').classList.add('feature-manual');
+
+      featureCards.forEach((card, index) => {
+        card.addEventListener('click', () => {
+          clearInterval(featureAutoTimer);
+          document.getElementById('featureCardList').classList.add('feature-manual');
+          selectFeature(index);
         });
       });
-      startFeatureAutoCycle();
 
       // ---------- 5A. Live Translation Simulator ----------
       const translationData = {
