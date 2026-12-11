@@ -719,7 +719,7 @@
                 </div>
                 <div>
                   <h3 class="text-[19px] font-bold text-toss-ink tracking-tight">홀로그램 영상 통화</h3>
-                  <p class="mt-1.5 text-[15px] text-toss-sub leading-[1.58]">요리하거나 이동할 때도 양손 자유롭게. 사실적인 디지털 아바타로 얼굴을 보며 통화해요.</p>
+                  <p class="mt-1.5 text-[15px] text-toss-sub leading-[1.58]">요리 중에도 렌즈로 상대를 보고, 내 홀로그램으로 통화할 수 있어요.</p>
                 </div>
               </div>
               <div class="feature-progress-bar"></div>
@@ -730,8 +730,8 @@
             <figure class="rounded-[24px] overflow-hidden bg-white border border-toss-border shadow-[0_24px_64px_rgba(25,31,40,0.08)]">
               <div class="relative aspect-[4/3] w-full overflow-hidden bg-[#EBEEF2]">
                 <img
-                  src="assets/feature-capture-camera.webp"
-                  alt="스마트 안경 앞쪽의 원형 카메라 모듈"
+                  src="assets/pov-capture-camera.webp"
+                  alt="안경 카메라로 촬영한 시점의 피크닉 테이블과 뛰어오르는 강아지"
                   class="w-full h-full object-cover"
                   id="featurePreviewImg"
                   width="1200"
@@ -741,6 +741,7 @@
                 <span id="previewChip" class="absolute top-4 left-4 sm:top-6 sm:left-6 px-3 py-1.5 rounded-lg bg-white/95 text-toss-ink text-[12px] font-bold shadow-sm">3K 울트라 HD</span>
               </div>
               <figcaption class="px-5 py-4 sm:px-6 sm:py-5">
+                <p class="mb-1 text-[12px] font-semibold text-toss-sub">착용자 시점 재현</p>
                 <p id="previewHudTitle" class="text-[18px] sm:text-[20px] font-extrabold text-toss-ink">보는 장면을 그대로 촬영</p>
                 <p id="previewHudDesc" class="mt-1 text-[14px] text-toss-sub leading-relaxed">휴대폰을 꺼내지 않고 음성으로 녹화를 시작해요.</p>
               </figcaption>
@@ -1456,32 +1457,32 @@
       // ---------- 3. Feature preview ----------
       const featureData = [
         {
-          image: 'assets/feature-capture-camera.webp',
-          alt: '스마트 안경 앞쪽의 원형 카메라 모듈',
+          image: 'assets/pov-capture-camera.webp',
+          alt: '안경 카메라로 촬영한 시점의 피크닉 테이블과 뛰어오르는 강아지',
           chip: '3K 울트라 HD',
           title: '보는 장면을 그대로 촬영',
           description: '휴대폰을 꺼내지 않고 음성으로 녹화를 시작해요.'
         },
         {
-          image: 'assets/feature-live-translation.webp',
-          alt: '영어 메뉴판이 놓인 카페 카운터 위의 스마트 안경',
+          image: 'assets/pov-live-translation.webp',
+          alt: '카페 카운터 너머에서 말을 건네는 직원',
           chip: '실시간 음성 통역',
-          title: '외국어 대화를 바로 듣기',
-          description: '번역된 음성을 안경의 오픈이어 스피커로 들어요.'
+          title: '상대방을 보면서 번역 듣기',
+          description: '상대의 말을 번역한 음성이 안경 스피커로 들려요.'
         },
         {
-          image: 'assets/feature-lens-navigation.webp',
-          alt: '강변 자전거길을 바라보는 안경 렌즈 안의 우회전 화살표',
+          image: 'assets/pov-lens-navigation.webp',
+          alt: '강변 산책로와 오른쪽 렌즈에 표시되는 회전 안내 지도',
           chip: '렌즈 길안내',
           title: '다음 방향을 눈앞에서 확인',
-          description: '앞을 보면서 렌즈에 표시된 길안내를 확인해요.'
+          description: '오른쪽 렌즈의 지도로 다음에 꺾을 방향을 확인해요.'
         },
         {
-          image: 'assets/feature-hologram-call.webp',
-          alt: '스마트 안경 렌즈 안에 뜬 영상 통화 아바타 미리보기',
+          image: 'assets/pov-hologram-call.webp',
+          alt: '요리하는 착용자의 시야 오른쪽에 나타난 영상 통화 상대',
           chip: '홀로그램 영상 통화',
           title: '두 손을 쓰면서도 영상 통화',
-          description: '안경을 쓴 채 아바타로 상대와 영상 통화를 이어가요.'
+          description: '안경을 쓴 사람은 렌즈로 상대를 보고, 상대는 내 홀로그램을 봐요.'
         }
       ];
 
